@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 
 const API_CATEGORIAS = "http://localhost:8080/api/categorias";
 
-function FormularioArticulo({ onAgregarArticulo, onModificarArticulo, articuloAEditar }) {
+function FormularioArticulo({ 
+    onAgregarArticulo, 
+    onModificarArticulo, 
+    articuloAEditar,
+    isSaving
+}) {
     const [nombre, setNombre] = useState(articuloAEditar?.nombre ?? "");
     const [precio, setPrecio] = useState(articuloAEditar?.precio ?? "");
     const [stock, setStock] = useState(articuloAEditar?.stock ?? "");
@@ -129,7 +134,12 @@ function FormularioArticulo({ onAgregarArticulo, onModificarArticulo, articuloAE
 
             {errorValidacion && <p>{errorValidacion}</p>}
             
-            <button type="submit">Enviar</button>
+            <button 
+                type="submit"
+                disabled={isSaving}
+            >
+                {isSaving ? "Guardando..." : "Crear Artículo"}
+            </button>
         </form>
     )
 }

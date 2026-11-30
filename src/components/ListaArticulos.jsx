@@ -12,6 +12,7 @@ function ListaArticulos() {
 
     const [mensaje, setMensaje] = useState("");
     const[eliminandoArticulo, setEliminandoArticulo] = useState(null);
+    const[isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
         fetch(API_URL)
@@ -31,6 +32,7 @@ function ListaArticulos() {
 
     async function agregarArticulo(articulo) {
         setError(null);
+        setIsSaving(true);
 
         try{
             setMensaje("");
@@ -60,6 +62,8 @@ function ListaArticulos() {
             setError(error.message);
             console.error(error);
             throw error;
+        } finally {
+            setIsSaving(false);
         }
     }
 
@@ -169,6 +173,7 @@ function ListaArticulos() {
                 onAgregarArticulo={agregarArticulo}
                 onModificarArticulo={editarArticulo}
                 articuloAEditar={articuloAEditar} 
+                isSaving={isSaving}
             />
 
             {mensaje && <p>{mensaje}</p>}
