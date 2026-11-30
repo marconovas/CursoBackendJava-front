@@ -141,15 +141,15 @@ A continuación, se muestran algunas capturas de pantalla de la aplicación:
 
 ### Gestión de artículos
 
-![Listado de artículos](./screenshots/ss1.png)
+![Listado de artículos](./screenshots/articulos.png)
 
 ### Gestión de categorías
 
-![Listado de categorías](./screenshots/ss2.png)
+![Listado de categorías](./screenshots/categorias.png)
 
 ### Formulario de artículos
 
-![Formulario de artículos](./screenshots/ss3.png)
+![Formulario de artículos](./screenshots/formArticulos.png)
 
 ## Objetivo del proyecto
 
