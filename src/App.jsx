@@ -1,6 +1,6 @@
 import './App.css'
-import ListaArticulos from './components/ListaArticulos'
-import ListaCategorias from './components/ListaCategorias.jsx'
+import ListaArticulos from './components/articulos/ListaArticulos.jsx'
+import ListaCategorias from './components/categorias/ListaCategorias.jsx'
 
 function App() {
 
