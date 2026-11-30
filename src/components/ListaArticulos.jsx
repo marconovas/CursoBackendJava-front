@@ -156,52 +156,54 @@ function ListaArticulos() {
                             Cargando articulos...
                         </div>
                     ) : error !== null ? (
-                            <p>{error}</p>
+                            <div className="alert alert-danger" role="alert">
+                                {error}
+                            </div>
+                    ) : (
+                        articulos.length === 0 ? (
+                            <div className="alert alert-info mb-0">
+                                Todavía no hay artículos registrados.
+                            </div>    
                         ) : (
-                            articulos.length === 0 ? (
-                                <div className="alert alert-info mb-0">
-                                    Todavía no hay artículos registrados.
-                                </div>    
-                            ) : (
 
-                                <ul className="list-group">
-                                    {articulos.map(articulo => (
-                                        <li 
-                                            className="list-group-item d-flex justify-content-between align-items-center"
-                                            key={articulo.id}
-                                        >
-                                            <div>
-                                                <h6 className="mb-1">{articulo.nombre}</h6>
-                                                <small className="text-secondary">
-                                                    ${articulo.precio} | Stock: {articulo.stock}
-                                                </small>
-                                            </div>
+                            <ul className="list-group">
+                                {articulos.map(articulo => (
+                                    <li 
+                                        className="list-group-item d-flex justify-content-between align-items-center"
+                                        key={articulo.id}
+                                    >
+                                        <div>
+                                            <h6 className="mb-1">{articulo.nombre}</h6>
+                                            <small className="text-secondary">
+                                                ${articulo.precio} | Stock: {articulo.stock}
+                                            </small>
+                                        </div>
 
-                                            <div className="d-flex gap-2">
-                                                <button 
-                                                className="btn btn-outline-danger btn-sm"
-                                                disabled={eliminandoArticulo === articulo.id}
+                                        <div className="d-flex gap-2">
+                                            <button 
+                                            className="btn btn-outline-danger btn-sm"
+                                            disabled={eliminandoArticulo === articulo.id}
+                                            onClick={() => {
+                                                if(window.confirm("¿Estás seguro de que deseas eliminar este artículo?")) {
+                                                    eliminarArticulo(articulo.id);
+                                                }
+                                            }}>
+                                                {eliminandoArticulo === articulo.id ? "Eliminando..." : "Eliminar"}
+                                            </button>
+                                            
+                                            <button 
+                                                className="btn btn-outline-primary btn-sm"
                                                 onClick={() => {
-                                                    if(window.confirm("¿Estás seguro de que deseas eliminar este artículo?")) {
-                                                        eliminarArticulo(articulo.id);
-                                                    }
-                                                }}>
-                                                    {eliminandoArticulo === articulo.id ? "Eliminando..." : "Eliminar"}
-                                                </button>
-                                                
-                                                <button 
-                                                    className="btn btn-outline-primary btn-sm"
-                                                    onClick={() => {
-                                                        setArticuloAEditar(articulo);
-                                                    }}
-                                                >
-                                                    Editar Artículo
-                                                </button>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )
+                                                    setArticuloAEditar(articulo);
+                                                }}
+                                            >
+                                                Editar Artículo
+                                            </button>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        )
                     )}
                     
                     {mensaje && (
