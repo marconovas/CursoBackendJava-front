@@ -146,51 +146,91 @@ function ListaCategorias() {
     }
 
     return(
-        <div>
-            <h2>Gestión de Categorías</h2>
-            
-            {mensaje && <h2>{mensaje}</h2>}
+        <>
+            <div className="card shadow-sm border-0">
+                <div className="card-header bg-white">
+                    <h2 className="h5 mb-0">Gestión de Categorías</h2>
+                </div>
 
+                <div className="card-body">
 
-            {isLoading ? (
-                <p>Cargando Categorías...</p>
-            ) : error ? (
-                <h2>{error}</h2>
-            ) : (
-                <ul>
-                    {categorias.map(categoria => 
-                        <li key={categoria.id}>
-                            <p>{categoria.nombre}</p>
-
-                            <button
-                                onClick={() => setCategoriaAEditar(categoria)}
-                            >
-                                Editar
-                            </button>
-
-                            <button
-                                disabled={categoriaEliminando === categoria.id}
-                                onClick={() => eliminaCategoria(categoria.id)}
-                            >
-                                {categoriaEliminando === categoria.id ?
-                                    "Eliminando..." 
-                                    : "Eliminar"
-                                }
-                            </button>
-                        </li>
+                    {mensaje && (
+                        <div className="alert alert-success" role="alert">
+                            {mensaje}
+                        </div>
                     )}
-                </ul>
-            )}
 
 
-            <FormularioCategoria 
-                key={categoriaAEditar?.id ?? "nueva"}
-                onAgregarCategoria={nuevaCategoria}
-                onEditarCategoria={editarCategoria}
-                categoriaAEditar={categoriaAEditar}    
-                isSaving={isSaving}
-            />
-        </div>
+                    {isLoading ? (
+                        <div className="d-flex align-items-center gap-2 text-secondary">
+                            <div className="spinner-border spinner-border-sm" role="status">
+                                <span className="visually-hidden">Cargando...</span>
+                            </div>
+                            Cargando categorías...
+                        </div>
+                    ) : error ? (
+                        <div className="alert alert-danger" role="alert">
+                            {error}
+                        </div>
+                    ) : (
+                        categorias.length === 0 ? (
+                            <div className="alert alert-info mb-0">
+                                Todavía no hay categorías registradas.
+                            </div>
+                        ) : (
+                        <ul className="list-group">
+                            {categorias.map(categoria => 
+                                <li 
+                                    className="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
+                                    key={categoria.id}
+                                >
+                                    <div>
+                                        {categoria.nombre}
+                                    </div>
+
+                                    <div className="d-flex gap-2 flex-wrap justify-content-start justify-content-sm-end">
+                                        <button
+                                            className="btn btn-outline-primary btn-sm"
+                                            onClick={() => setCategoriaAEditar(categoria)}
+                                        >
+                                            Editar
+                                        </button>
+
+                                        <button
+                                            className="btn btn-outline-danger btn-sm"
+                                            disabled={categoriaEliminando === categoria.id}
+                                            onClick={() => eliminaCategoria(categoria.id)}
+                                        >
+                                            {categoriaEliminando === categoria.id ?
+                                                "Eliminando..." 
+                                                : "Eliminar"
+                                            }
+                                        </button>
+                                    </div>
+                                </li>
+                            )}
+                        </ul>)
+                    )}
+                </div>
+            </div>
+            
+            <div className="card shadow-sm border-0 mt-4">
+                <div className="card-header bg-white">
+                    <h2 className="h5 mb-0">Formulario de categorías</h2>
+                </div>
+
+                <div className="card-body">
+                    <FormularioCategoria 
+                        key={categoriaAEditar?.id ?? "nueva"}
+                        onAgregarCategoria={nuevaCategoria}
+                        onEditarCategoria={editarCategoria}
+                        categoriaAEditar={categoriaAEditar}    
+                        isSaving={isSaving}
+                    />
+                </div>
+            </div>
+
+        </>
     );
 }
 

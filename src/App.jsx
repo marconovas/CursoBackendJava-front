@@ -1,22 +1,41 @@
 import './App.css'
 import ListaArticulos from './components/ListaArticulos'
 import ListaCategorias from './components/ListaCategorias.jsx'
-import Seccion from './components/Seccion'
-
 
 function App() {
 
   return (
-    <div>
-      <h1>TalentoTech</h1>
-      <p>Gestión de artículos y categorías</p>
+    <div className='min-vh-100 bg-light'>
 
-      <Seccion titulo="Artículos" descripcion="Gestioná los articulos disponibles."/>
-      <Seccion titulo="Categorías" descripcion="Administrá las categorías de artículos."/>
+      <nav className='navbar navbar-dark bg-dark shadow-sm'>
+        <div className='container'>
+          <span className='navbar-brand fw-bold'>
+            TalentoTech
+          </span>
+        </div>
 
-      <ListaArticulos />
+      </nav>
 
-      <ListaCategorias />
+      <main className='container py-4'>
+        <h1 className='h2 fw-bold'>
+          Panel de Gestión
+        </h1>
+
+        <p className='text-secondary'>
+          Administrá tus artículos y categorías
+        </p>
+      </main>
+      
+      <div className='row g-4'>
+        <div className='col-12'>
+          <ListaArticulos />
+        </div>
+
+        <div className='col-12'>
+          <ListaCategorias />
+        </div>
+
+      </div>
 
     </div> 
   )
