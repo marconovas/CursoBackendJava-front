@@ -84,61 +84,72 @@ function FormularioArticulo({
     }
 
     return(
-        <form
-            onSubmit={manejarEnvio}
-        >
-            <label>Nombre</label>
-            <input 
-                type="text"
-                value={nombre}
-                onChange={e => setNombre(e.target.value)} 
-                required
-            />
+        <form onSubmit={manejarEnvio}>
+            <div className="mb-3">
+                <label className="form-label">Nombre</label>
+                <input
+                    type="text"
+                    className="form-control"
+                    value={nombre}
+                    onChange={e => setNombre(e.target.value)}
+                    required
+                />
+            </div>
 
-            <label>Precio</label>
-            <input 
-                type="number"
-                min={0}
-                value={precio}
-                onChange={e => setPrecio(e.target.value)} 
-                required
-            />
-            
-            <label>Stock</label>
-            <input 
-                type="number"
-                min={0}
-                value={stock}
-                onChange={e => setStock(e.target.value)} 
-                required
-            />
-            
-            <label>Categoria</label>
-            <select
-                value={categoriaId}
-                onChange={e => setCategoriaId(e.target.value)}
-                required
-            >
-                <option value="">Seleccionar categoría</option>
+            <div className="mb-3">
+                <label className="form-label">Precio</label>
+                <input
+                    type="number"
+                    className="form-control"
+                    min={0}
+                    value={precio}
+                    onChange={e => setPrecio(e.target.value)}
+                    required
+                />
+            </div>
 
-                {categorias.map(categoria => (
-                    <option
-                        key={categoria.id}
-                        value={categoria.id}
-                    >
-                        {categoria.nombre}
-                    </option>
-                ))}
-            
-            </select>
+            <div className="mb-3">
+                <label className="form-label">Stock</label>
+                <input
+                    type="number"
+                    className="form-control"
+                    min={0}
+                    value={stock}
+                    onChange={e => setStock(e.target.value)}
+                    required
+                />
+            </div>
 
-            {errorValidacion && <p>{errorValidacion}</p>}
-            
-            <button 
+            <div className="mb-3">
+                <label className="form-label">Categoría</label>
+                <select
+                    className="form-select"
+                    value={categoriaId}
+                    onChange={e => setCategoriaId(e.target.value)}
+                    required
+                >
+                    <option value="">Seleccionar categoría</option>
+
+                    {categorias.map(categoria => (
+                        <option key={categoria.id} value={categoria.id}>
+                            {categoria.nombre}
+                        </option>
+                    ))}
+                </select>
+            </div>
+
+            {errorValidacion && (
+                <div className="alert alert-danger" role="alert">
+                    {errorValidacion}
+                </div>
+            )}
+
+            <button
                 type="submit"
+                className="btn btn-primary"
                 disabled={isSaving}
             >
-                {isSaving ? "Guardando..." : "Crear Artículo"}
+                {isSaving ? "Guardando..." : "Crear artículo"}
             </button>
         </form>
     )
