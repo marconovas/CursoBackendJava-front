@@ -46,8 +46,8 @@ function FormularioArticulo({
             return;
         } 
         
-        if(Number.isNaN(Number(stock)) || Number(stock) <= 0) {
-            setErrorValidacion("El stock debe ser mayor que cero.");
+        if(Number.isNaN(Number(stock)) || Number(stock) < 0 || !Number.isInteger(Number(stock))) {
+            setErrorValidacion("El stock debe ser un número entero, mayor o igual que cero.");
             return;
         } 
 

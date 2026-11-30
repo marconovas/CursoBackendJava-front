@@ -69,6 +69,7 @@ function ListaArticulos() {
 
     async function editarArticulo(id, articulo) {
         setError(null);
+        setIsSaving(true);
 
         try{
             setMensaje("");
@@ -103,6 +104,8 @@ function ListaArticulos() {
             setError(error.message);
             console.error(error);
             throw error;
+        } finally {
+            setIsSaving(false);
         }
     }
 
