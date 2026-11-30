@@ -169,7 +169,7 @@ function ListaArticulos() {
                             <ul className="list-group">
                                 {articulos.map(articulo => (
                                     <li 
-                                        className="list-group-item d-flex justify-content-between align-items-center"
+                                        className="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
                                         key={articulo.id}
                                     >
                                         <div>
@@ -179,7 +179,7 @@ function ListaArticulos() {
                                             </small>
                                         </div>
 
-                                        <div className="d-flex gap-2">
+                                        <div className="d-flex gap-2 flex-wrap justify-content-start justify-content-sm-end">
                                             <button 
                                             className="btn btn-outline-danger btn-sm"
                                             disabled={eliminandoArticulo === articulo.id}

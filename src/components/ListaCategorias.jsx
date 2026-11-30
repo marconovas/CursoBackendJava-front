@@ -181,14 +181,14 @@ function ListaCategorias() {
                         <ul className="list-group">
                             {categorias.map(categoria => 
                                 <li 
-                                    className="list-group-item d-flex justify-content-between align-items-center"
+                                    className="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
                                     key={categoria.id}
                                 >
                                     <div>
                                         {categoria.nombre}
                                     </div>
 
-                                    <div className="d-flex gap-2">
+                                    <div className="d-flex gap-2 flex-wrap justify-content-start justify-content-sm-end">
                                         <button
                                             className="btn btn-outline-primary btn-sm"
                                             onClick={() => setCategoriaAEditar(categoria)}

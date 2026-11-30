@@ -36,15 +36,17 @@ function FormularioCategoria ({ onAgregarCategoria, onEditarCategoria, categoria
         <form
             onSubmit={manejarCategoria}
         >
-            <div className="mb-3">
-                <label className="form-label">Nombre de la categoría</label>
-                <input
-                    className="form-control" 
-                    onChange={e => setNombre(e.target.value)}
-                    value={nombre}
-                    type="text" 
-                    required
-                />
+            <div className="row">
+                <div className="mb-3 col-12 col-md-6">
+                    <label className="form-label">Nombre de la categoría</label>
+                    <input
+                        className="form-control" 
+                        onChange={e => setNombre(e.target.value)}
+                        value={nombre}
+                        type="text" 
+                        required
+                    />
+                </div>
             </div>
 
             {errorValidacion && (
@@ -60,6 +62,7 @@ function FormularioCategoria ({ onAgregarCategoria, onEditarCategoria, categoria
             >
                 {isSaving ? "Guardando..." : "Enviar"}
             </button>
+
         </form>
     )
 }

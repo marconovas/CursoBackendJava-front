@@ -85,57 +85,61 @@ function FormularioArticulo({
 
     return(
         <form onSubmit={manejarEnvio}>
-            <div className="mb-3">
-                <label className="form-label">Nombre</label>
-                <input
-                    type="text"
-                    className="form-control"
-                    value={nombre}
-                    onChange={e => setNombre(e.target.value)}
-                    required
-                />
-            </div>
 
-            <div className="mb-3">
-                <label className="form-label">Precio</label>
-                <input
-                    type="number"
-                    className="form-control"
-                    min={0}
-                    value={precio}
-                    onChange={e => setPrecio(e.target.value)}
-                    required
-                />
-            </div>
+            <div className="row">
 
-            <div className="mb-3">
-                <label className="form-label">Stock</label>
-                <input
-                    type="number"
-                    className="form-control"
-                    min={0}
-                    value={stock}
-                    onChange={e => setStock(e.target.value)}
-                    required
-                />
-            </div>
+                <div className="mb-3 col-12 col-md-6">
+                    <label className="form-label">Nombre</label>
+                    <input
+                        type="text"
+                        className="form-control"
+                        value={nombre}
+                        onChange={e => setNombre(e.target.value)}
+                        required
+                    />
+                </div>
 
-            <div className="mb-3">
-                <label className="form-label">Categoría</label>
-                <select
-                    className="form-select"
-                    value={categoriaId}
-                    onChange={e => setCategoriaId(e.target.value)}
-                    required
-                >
-                    <option value="">Seleccionar categoría</option>
+                <div className="mb-3 col-12 col-md-6">
+                    <label className="form-label">Precio</label>
+                    <input
+                        type="number"
+                        className="form-control"
+                        min={0}
+                        value={precio}
+                        onChange={e => setPrecio(e.target.value)}
+                        required
+                    />
+                </div>
 
-                    {categorias.map(categoria => (
-                        <option key={categoria.id} value={categoria.id}>
-                            {categoria.nombre}
-                        </option>
-                    ))}
-                </select>
+                <div className="mb-3 col-12 col-md-6">
+                    <label className="form-label">Stock</label>
+                    <input
+                        type="number"
+                        className="form-control"
+                        min={0}
+                        value={stock}
+                        onChange={e => setStock(e.target.value)}
+                        required
+                    />
+                </div>
+
+                <div className="mb-3 col-12 col-md-6">
+                    <label className="form-label">Categoría</label>
+                    <select
+                        className="form-select"
+                        value={categoriaId}
+                        onChange={e => setCategoriaId(e.target.value)}
+                        required
+                    >
+                        <option value="">Seleccionar categoría</option>
+
+                        {categorias.map(categoria => (
+                            <option key={categoria.id} value={categoria.id}>
+                                {categoria.nombre}
+                            </option>
+                        ))}
+                    </select>
+                </div>
             </div>
 
             {errorValidacion && (
